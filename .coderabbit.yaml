@@ -1,0 +1,31 @@
+# The replay's "documents" configuration: the default configuration (default.yaml, whose four shared changes this
+# file repeats), plus the repository's contributor documents as review guidelines. They are the documents pinned
+# for the benchmark (policies/<id>-raw/, the ones the documents condition shows), copied to the root of the snapshot
+# as replay-docs__<their path, "/" as "__", leading dots dropped>: CONTRIBUTING.md is replay-docs__CONTRIBUTING.md,
+# .github/pull_request_template.md is replay-docs__github__pull_request_template.md (replay.docs_path).
+#
+# Checked on 1 Dec 2026 with probe pull requests in the sandbox (notes/coderabbit-replay.md): CodeRabbit reads
+# guideline files from the repository's default branch, which `open` therefore points at each pull request's base;
+# a string entry applies a document to its own folder, so a document at the root applies to the whole repository;
+# and documents in a folder named by an object entry (`files` with `applyTo: "**"`) were not applied at all, nor
+# were they in round 1, which used .coderabbit/docs/ and then replay-docs/ that way. filePatterns adds to
+# CodeRabbit's default guideline files (AGENTS.md, CLAUDE.md, ...); it does not replace them.
+reviews:
+  suggested_reviewers: false
+  auto_review:
+    enabled: true
+    base_branches:
+      - "replay/.*"
+knowledge_base:
+  web_search:
+    enabled: false
+  learnings:
+    scope: local
+  issues:
+    scope: local
+  pull_requests:
+    scope: local
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "replay-docs__*"
